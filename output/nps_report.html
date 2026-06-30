@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPS 趋势分析 | Skill 5.1</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;padding:40px 20px}
+        .container{max-width:1400px;margin:0 auto}
+
+        .header{background:white;border-radius:20px;padding:30px;margin-bottom:30px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+        .header h1{color:#1a1a2e;font-size:2rem}
+        .header .subtitle{color:#666;margin-top:8px}
+
+        .section{background:white;border-radius:20px;padding:25px;margin-bottom:30px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+        .section h2{color:#1a1a2e;font-size:1.2rem;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #667eea}
+
+        .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+        .stat-card{background:#f8f9fa;padding:20px;border-radius:16px;text-align:center;border-top:4px solid #667eea}
+        .stat-card .label{font-size:0.8rem;color:#888}
+        .stat-card .value{font-size:1.5rem;font-weight:bold;color:#1a1a2e}
+
+        .table-wrapper{overflow-x:auto}
+        table{width:100%;border-collapse:collapse;font-size:0.9rem}
+        th,td{padding:10px 14px;text-align:center;border-bottom:1px solid #eee}
+        th{background:#f8f9fa;font-weight:600;color:#667eea}
+        tr:hover td{background:#fafafa}
+
+        .chart-container{max-width:700px;margin:20px auto}
+
+        .insight-box{background:#f0f4ff;padding:16px 20px;border-radius:12px;border-left:4px solid #667eea;margin-top:16px;line-height:1.8}
+
+        .footer{text-align:center;padding:20px;color:#aaa;font-size:0.8rem}
+
+        @media(max-width:768px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>⭐ NPS 趋势分析</h1>
+        <div class="subtitle">用户推荐意愿分析 · 趋势 · 分群 · 驱动因素</div>
+    </div>
+
+    <div class="section">
+        <h2>📊 概览</h2>
+        
+    <div class="stat-grid">
+        <div class="stat-card"><div class="label">NPS</div><div class="value">17.6</div></div>
+        <div class="stat-card"><div class="label">平均评分</div><div class="value">7.84</div></div>
+        <div class="stat-card"><div class="label">推荐者</div><div class="value">39.4%</div></div>
+        <div class="stat-card"><div class="label">被动者</div><div class="value">38.7%</div></div>
+        <div class="stat-card"><div class="label">贬损者</div><div class="value">21.9%</div></div>
+        <div class="stat-card"><div class="label">总用户</div><div class="value">3,000</div></div>
+    </div>
+    
+    </div>
+
+    <div class="section">
+        <h2>📋 NPS 分类</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>分类</th><th>用户数</th><th>占比</th></tr></thead>
+                <tbody>
+        <tr>
+            <td><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#2ecc71;"></span> 推荐者 (9-10分)</td>
+            <td>1,183</td>
+            <td>39.4%</td>
+        </tr>
+        
+        <tr>
+            <td><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#f39c12;"></span> 被动者 (7-8分)</td>
+            <td>1,161</td>
+            <td>38.7%</td>
+        </tr>
+        
+        <tr>
+            <td><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#e74c3c;"></span> 贬损者 (0-6分)</td>
+            <td>656</td>
+            <td>21.9%</td>
+        </tr>
+        </tbody>
+            </table>
+        </div>
+        <div class="insight-box">
+            💡 <strong>解读</strong>：NPS = 17.6，其中推荐者 39.4%，贬损者 21.9%。
+            ⚠️ NPS 偏低，需关注贬损者反馈
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>⏱️ NPS 趋势 (月度)</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>月份</th><th>用户数</th><th>平均评分</th><th>NPS</th></tr></thead>
+                <tbody>
+        <tr>
+            <td><strong>2024-01</strong></td>
+            <td>203</td>
+            <td>7.88</td>
+            <td style="color:#2ecc71;font-weight:bold;">18.2</td>
+        </tr>
+        
+        <tr>
+            <td><strong>2024-02</strong></td>
+            <td>703</td>
+            <td>7.81</td>
+            <td style="color:#2ecc71;font-weight:bold;">16.4</td>
+        </tr>
+        
+        <tr>
+            <td><strong>2024-03</strong></td>
+            <td>1,044</td>
+            <td>7.89</td>
+            <td style="color:#2ecc71;font-weight:bold;">19.3</td>
+        </tr>
+        
+        <tr>
+            <td><strong>2024-04</strong></td>
+            <td>791</td>
+            <td>7.77</td>
+            <td style="color:#2ecc71;font-weight:bold;">15.0</td>
+        </tr>
+        
+        <tr>
+            <td><strong>2024-05</strong></td>
+            <td>259</td>
+            <td>7.88</td>
+            <td style="color:#2ecc71;font-weight:bold;">21.2</td>
+        </tr>
+        </tbody>
+            </table>
+        </div>
+        <div class="chart-container">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📋 按场景 NPS</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>场景</th><th>用户数</th><th>平均评分</th><th>NPS</th><th>推荐者</th><th>贬损者</th></tr></thead>
+                <tbody>
+        <tr>
+            <td><strong>coding</strong></td>
+            <td>750</td>
+            <td>8.09</td>
+            <td style="color:#2ecc71;font-weight:bold;">28.1</td>
+            <td>45.6%</td>
+            <td>17.5%</td>
+        </tr>
+        
+        <tr>
+            <td><strong>writing</strong></td>
+            <td>845</td>
+            <td>7.52</td>
+            <td style="color:#2ecc71;font-weight:bold;">4.4</td>
+            <td>31.0%</td>
+            <td>26.6%</td>
+        </tr>
+        
+        <tr>
+            <td><strong>general_qa</strong></td>
+            <td>802</td>
+            <td>7.55</td>
+            <td style="color:#2ecc71;font-weight:bold;">5.9</td>
+            <td>33.5%</td>
+            <td>27.7%</td>
+        </tr>
+        
+        <tr>
+            <td><strong>data_analysis</strong></td>
+            <td>603</td>
+            <td>8.34</td>
+            <td style="color:#2ecc71;font-weight:bold;">38.5</td>
+            <td>51.4%</td>
+            <td>12.9%</td>
+        </tr>
+        </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📋 按计划类型 NPS</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>计划</th><th>用户数</th><th>平均评分</th><th>NPS</th></tr></thead>
+                <tbody>
+        <tr>
+            <td><strong>pro</strong></td>
+            <td>939</td>
+            <td>8.07</td>
+            <td style="color:#2ecc71;font-weight:bold;">27.6</td>
+        </tr>
+        
+        <tr>
+            <td><strong>free</strong></td>
+            <td>1,750</td>
+            <td>7.60</td>
+            <td style="color:#2ecc71;font-weight:bold;">7.8</td>
+        </tr>
+        
+        <tr>
+            <td><strong>enterprise</strong></td>
+            <td>311</td>
+            <td>8.46</td>
+            <td style="color:#2ecc71;font-weight:bold;">42.1</td>
+        </tr>
+        </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🔍 NPS 驱动因素</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>因素</th><th>洞察</th></tr></thead>
+                <tbody>
+        <tr>
+            <td><strong>使用场景</strong></td>
+            <td>data_analysis 用户 NPS 最高</td>
+        </tr>
+        
+        <tr>
+            <td><strong>计划类型</strong></td>
+            <td>enterprise 用户 NPS 最高</td>
+        </tr>
+        
+        <tr>
+            <td><strong>HVA 完成</strong></td>
+            <td>HVA用户比非HVA用户高 0.84 分</td>
+        </tr>
+        
+        <tr>
+            <td><strong>采纳率</strong></td>
+            <td>与 NPS 相关系数: 0.452</td>
+        </tr>
+        </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Generated by Skill 5.1: NPS 趋势分析</p>
+    </div>
+</div>
+
+<script>
+    const months = ["2024-01", "2024-02", "2024-03", "2024-04", "2024-05"];
+    const npsValues = [18.22660098522167, 16.35846372688478, 19.252873563218394, 15.044247787610619, 21.235521235521233];
+    const avgScores = [7.876847290640394, 7.8108108108108105, 7.889846743295019, 7.769911504424779, 7.876447876447877];
+
+    const ctx = document.getElementById('trendChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: months,
+            datasets: [
+                {
+                    label: 'NPS',
+                    data: npsValues,
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102,126,234,0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#667eea',
+                    yAxisID: 'y'
+                },
+                {
+                    label: '平均评分',
+                    data: avgScores,
+                    borderColor: '#f39c12',
+                    backgroundColor: 'rgba(243,156,18,0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#f39c12',
+                    yAxisID: 'y'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top' },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.dataset.label + ': ' + context.raw.toFixed(1);
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: { display: true, text: '分数' }
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
